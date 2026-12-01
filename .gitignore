@@ -1,0 +1,10 @@
+*
+!/force-app/
+!/force-app/*
+!/force-app/*/*
+!/force-app/*/*/*
+!/force-app/*/*/*/*
+!/force-app/*/*/*/*/*
+!/.gitignore
+!sfdx-project.json
+!README.md
