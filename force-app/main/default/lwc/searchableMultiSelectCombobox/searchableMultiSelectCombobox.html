@@ -8,9 +8,7 @@
                         <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
                             <input class="slds-input slds-combobox__input" id="combobox-id-1" aria-autocomplete="list" aria-controls="listbox-id-9" aria-expanded="false" aria-haspopup="listbox" role="combobox" type="text" placeholder={inputPlaceholder} oninput={handleUserInput} value={textInput} onfocus={openDropdown} onblur={closeDropdown} />
                             <span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
-                                <svg class="slds-icon slds-icon slds-icon_x-small slds-icon-text-default" aria-hidden="true">
-                                    <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#search"></use>
-                                </svg>
+                                <lightning-icon icon-name="utility:search" alternative-text="Search" size="x-small"></lightning-icon>
                             </span>
                         </div>
                         <div id="listbox-id-9" class="slds-dropdown slds-dropdown_length-5 slds-dropdown_fluid" role="listbox" aria-label="Placeholder for Dropdown Items" tabindex="0" aria-busy="false">
