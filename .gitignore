@@ -7,4 +7,6 @@
 !/force-app/*/*/*/*/*
 !/.gitignore
 !sfdx-project.json
+!/assets/
+!/assets/*
 !README.md

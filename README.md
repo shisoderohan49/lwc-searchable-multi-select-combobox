@@ -1,58 +1,124 @@
-# Salesforce DX Project
+# LWC - Searchable Multi-Select Combobox
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A reusable Salesforce Lightning Web Component for searching and selecting multiple options from a dropdown.   
+Selected values appear as removable pills, and users can clear individual selections or all selections at once.  
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+## Overview 
 
-## Prerequisites
+```html
+<c-searchable-multi-select-combobox 
+ label="City Selection" 
+ input-placeholder="Search by City Name"
+ options={options} 
+ selected-values={selectedValues} 
+>
+</c-searchable-multi-select-combobox>
+```
 
-Before you start, make sure you have:
+### Select Multiple Options from dropdown
+  
+<p align="center">
+    <img src="assets/overview.gif" alt="overview" width="600">
+</p>
+  
+### Clear Selections by clicking on selected items in dropdown
+  
+<p align="center">
+    <img src="assets/clear-from-dropdown.gif" alt="clear-from-dropdown" width="600">
+</p>
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+**OR**
+  
+### Clear Selections by removing the items from the pill container
+  
+<p align="center">
+    <img src="assets/clear-from-pill-container.gif" alt="clear-from-dropdown" width="800">
+</p>
+  
+**OR** 
+  
+### Clear all selections by clicking on Clear button
+  
+<p align="center">
+    <img src="assets/clear-all-selections.gif" alt="clear-from-dropdown" width="800">
+</p>
+  
+## Variants 
 
-## Project Structure
+### Selected Items show a check mark in the Dropdown - Default
 
-Your DX project follows this structure:
+<p align="center">
+    <img src="assets/default-selection.gif" alt="default" width="600">
+</p>
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+### Selected Items are hidden in the Dropdown
+Selected Items can be hidden upon selection in the dropdown by adding `hide-selected-items` attribute to the component
+```html
+<c-searchable-multi-select-combobox 
+ label="City Selection" 
+ input-placeholder="Search by City Name"
+ options={options} 
+ selected-values={selectedValues} 
+ hide-selected-items
+>
+</c-searchable-multi-select-combobox>
+```
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+<p align="center">
+    <img src="assets/hide-selected-items-variant.gif" alt="hide-selected-items" width="600">
+</p>
 
-## Get Started
+## Usage
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+### Parameter List
+  
+| Name              | Default | Required | Description                      |
+|-------------------|---------|----------|----------------------------------|
+| label             |         | true     | Label for search input           |
+| input-placeholder |         |          | Placeholder for search input     |
+| options           | empty array | true     | Array of objects<br/>```[{label: 'New York',value: 'New_York',meta: ['United States', 'AMER']},{label: 'Toronto',value: 'Toronto',meta: ['Canada', 'AMER']},{label: 'Sao Paulo',value: 'Sao_Paulo',meta: ['Brazil', 'AMER']}]```.<br/>`label` and `value` are required.<br/>`meta` property is an array of help text user wants to give below the option label. |
+| selected-values   | empty array | false    | Array of string.<br/>`['New_York','Mumbai']`<br/>The String in the array should match atleast one option's value property|
+  
+### Component Public Methods
+   
+`setSelectedValues()` -  
+sets selected-values property of the component..  
+   
+`getSelectedValues()` -  
+returns array of the selected values (`selected-values` property).  
 
-## Common Salesforce CLI Commands
+`getSelectedOptions()` -  
+return array of the selected options with all their properties (the whole object from `options` array).   
+  
+`clearSelection()` -  
+clears all selected values.
 
-Here are common CLI commands that you'll use the most:
+### Events
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+Everytime the user selects a option or de-selects a option from either the dropdown, pill-container or by clicking on the `Clear` button  
+an `itemselect` event is fired whose detail property contains array of selected values.   
+Handle the event by assigning a handler method from the parent container component.
 
-## Use Agentforce Vibes to Build Lightning Apps
+```html
+<c-searchable-multi-select-combobox 
+ label="City Selection" 
+ input-placeholder="Search by City Name"
+ options={options} 
+ selected-values={selectedValues} 
+ hide-selected-items
+ onitemselect={handleItemSelect}
+>
+</c-searchable-multi-select-combobox>
+```
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
-
-## Additional Resources
-
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-
+```js
+handleItemSelect(event){
+    let selections = event.detail;
+    selections.forEach(element => console.log(element));
+    /*
+    New_York
+    Toronto
+    Sydney
+    */
+}
+```
