@@ -5,7 +5,7 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
     @api options = [];
     @api selectedValues = [];
     @api inputPlaceholder;
-    @api showSelectedItems = false;
+    @api hideSelectedItems = false;
     textInput = null;
     isExpanded = false;
     
@@ -29,7 +29,7 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
 
     get filteredOptions(){
         let result = [...this.options];
-        if(this.showSelectedItems){
+        if(!this.hideSelectedItems){
             result = result.map(option => ({
                 ...option,
                 selected: this.selectedValues.includes(option.value)
@@ -50,7 +50,7 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
 
     handleOptionClick(event){
         const value = event.currentTarget.dataset.value;
-        if(this.showSelectedItems && this.selectedValues.includes(value)){
+        if(!this.hideSelectedItems && this.selectedValues.includes(value)){
             this.selectedValues = this.selectedValues.filter(item => item !== value);
             this.selectedValues = [...this.selectedValues];
             return;
