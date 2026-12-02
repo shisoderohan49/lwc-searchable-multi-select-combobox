@@ -73,6 +73,8 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
                 this.selectedValues = [...this.selectedValues, selectedOption.value];
             }
         }
+
+        this.fireEvent();
     }
 
     handlePillExpansion(event){
@@ -83,10 +85,13 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
         const value = event.detail.item.value;
         this.selectedValues = this.selectedValues.filter(item => item !== value);
         this.selectedValues = [...this.selectedValues];
+
+        this.fireEvent();
     }
 
     handleClearSelectedValues(){
         this.selectedValues = [];
+        this.fireEvent();
     }
 
     openDropdown(){
@@ -105,6 +110,12 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
         if(element.classList.contains('slds-is-open')){
             element.classList.remove('slds-is-open');
         }
+    }
+
+    fireEvent(){
+        this.dispatchEvent(new CustomEvent("itemselect",{
+            detail: [...this.selectedValues]
+        }))
     }
 
     @api 
