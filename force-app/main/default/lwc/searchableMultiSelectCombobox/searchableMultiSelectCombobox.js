@@ -8,6 +8,7 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
     @api hideSelectedItems = false;
     textInput = null;
     isExpanded = false;
+    interactingWithDropdown = false;
     
     handleUserInput(event){
         this.textInput = event.target.value;
@@ -48,6 +49,18 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
         event.preventDefault();
     }
 
+    handleDropdownPointerDown(){
+        this.interactingWithDropdown = true;
+    }
+
+    handleDropdownPointerUp(){
+        this.interactingWithDropdown = false;
+
+        if (this.template.querySelector('.slds-is-open')) {
+            this.template.querySelector('input').focus();
+        }
+    }
+
     handleOptionClick(event){
         const value = event.currentTarget.dataset.value;
         if(!this.hideSelectedItems && this.selectedValues.includes(value)){
@@ -84,6 +97,10 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
     }
 
     closeDropdown(){
+        if(this.interactingWithDropdown){
+            return;
+        }
+
         let element = this.template.querySelector('.slds-dropdown-trigger');
         if(element.classList.contains('slds-is-open')){
             element.classList.remove('slds-is-open');
@@ -97,12 +114,12 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
 
     @api
     getSelectedValues(){
-        return this.selectedValues;
+        return [...this.selectedValues];
     }
 
     @api 
     getSelectedOptions(){
-        return this.options.filter(option => this.selectedValues.includes(option.value));
+        return [...this.options.filter(option => this.selectedValues.includes(option.value))];
     }
 
     @api
