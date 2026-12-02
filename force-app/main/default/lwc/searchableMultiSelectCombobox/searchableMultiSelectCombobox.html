@@ -25,9 +25,11 @@
                                          data-value={option.value}
                                         >
                                             <span class="slds-media__body">
-                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity">{option.label}</span>
-                                                <template if:true={option.helptext}>
-                                                    <span class="slds-listbox__option-meta slds-listbox__option-meta_entity">{option.helptext}</span>
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity"><strong>{option.label}</strong></span>
+                                                <template if:true={option.meta}>
+                                                    <template for:each={option.meta} for:item="meta">
+                                                        <span class="slds-listbox__option-meta slds-listbox__option-meta_entity" key={meta}>{meta}</span>
+                                                    </template>
                                                 </template>
                                             </span>
                                         </div>
@@ -43,8 +45,8 @@
             <div class="slds-col slds-size_10-of-12">
               <lightning-pill-container items={items} is-collapsible=true is-expanded={isExpanded} onitemremove={handleRemove} onfocus={handlePillExpansion}></lightning-pill-container>
             </div>
-            <div class="slds-col slds-size_2-of-12 slds-align_absolute-center">
-              <lightning-button label="Clear Selected Values" variant="destructive" icon-name="utility:close" onclick={handleClearSelectedValues}></lightning-button>
+            <div class="slds-col slds-size_2-of-12 slds-clearfix">
+              <lightning-button label="Clear" variant="destructive" icon-name="utility:close" onclick={handleClearSelectedValues} class="slds-float_right"></lightning-button>
             </div>
         </div>
     </div>
