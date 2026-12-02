@@ -89,4 +89,24 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
             element.classList.remove('slds-is-open');
         }
     }
+
+    @api 
+    setSelectedValues(values){
+        this.selectedValues = [...values];
+    }
+
+    @api
+    getSelectedValues(){
+        return this.selectedValues;
+    }
+
+    @api 
+    getSelectedOptions(){
+        return this.options.filter(option => this.selectedValues.includes(option.value));
+    }
+
+    @api
+    clearSelection(){
+        this.selectedValues = [];
+    }
 }
