@@ -2,20 +2,47 @@ import { LightningElement, api } from 'lwc';
 
 export default class SearchableMultiSelectCombobox extends LightningElement {
     @api label;
-    @api options;
-
+    @api options = [];
+    @api selectedValues = [];
+    @api inputPlaceholder;
+    textInput = null;
     isExpanded = false;
-    @api selectedValues;
-
-    get filteredOptions(){
-        return options.filter(option => !this.selectedValues.map(item => item.value).includes(option.value));
+    
+    handleUserInput(event){
+        this.textInput = event.target.value;
     }
 
-    handleOptionSelect(event){
-        const value = event.target.dataset.value;
+    get items(){
+        let result = [];
+        for(let value of this.selectedValues){
+            const option = this.options.find(opt => opt.value === value);
+            if(option){
+                result.push({
+                    label: option.label,
+                    value: option.value
+                });
+            }
+        }
+        return result;
+    }
+
+    get filteredOptions(){
+        let result = this.options.filter(option => !this.selectedValues.includes(option.value));
+        if(this.textInput != '' && this.textInput != null && this.textInput != undefined){
+            result = result.filter(option => option.label.toLowerCase().includes(this.textInput.toLowerCase()));
+        }
+        return result;
+    }
+
+    handleOptionMouseDown(event) {
+        event.preventDefault();
+    }
+
+    handleOptionClick(event){
+        const value = event.currentTarget.dataset.value;
         const selectedOption = this.options.find(option => option.value === value);
         if(selectedOption){
-            this.selectedValues = [...this.selectedValues, selectedOption];
+            this.selectedValues = [...this.selectedValues, selectedOption.value];
         }
     }
 
@@ -24,7 +51,26 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
     }
 
     handleRemove(event){
-        const index = event.detail.index;
-        this.selectedValues = [...this.selectedValues.slice(0, index), ...this.selectedValues.slice(index + 1)];
+        const value = event.detail.item.value;
+        this.selectedValues = this.selectedValues.filter(item => item !== value);
+        this.selectedValues = [...this.selectedValues];
+    }
+
+    handleClearSelectedValues(){
+        this.selectedValues = [];
+    }
+
+    openDropdown(){
+        let element = this.template.querySelector('.slds-dropdown-trigger');
+        if(!element.classList.contains('slds-is-open') && this.filteredOptions.length > 0){
+            this.template.querySelector('.slds-dropdown-trigger').classList.add('slds-is-open');
+        }
+    }
+
+    closeDropdown(){
+        let element = this.template.querySelector('.slds-dropdown-trigger');
+        if(element.classList.contains('slds-is-open')){
+            element.classList.remove('slds-is-open');
+        }
     }
 }
