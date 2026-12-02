@@ -5,6 +5,7 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
     @api options = [];
     @api selectedValues = [];
     @api inputPlaceholder;
+    @api showSelectedItems = false;
     textInput = null;
     isExpanded = false;
     
@@ -27,7 +28,16 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
     }
 
     get filteredOptions(){
-        let result = this.options.filter(option => !this.selectedValues.includes(option.value));
+        let result = [...this.options];
+        if(this.showSelectedItems){
+            result = result.map(option => ({
+                ...option,
+                selected: this.selectedValues.includes(option.value)
+            }));
+        }else{
+            result = result.filter(option => !this.selectedValues.includes(option.value));
+        }
+        
         if(this.textInput != '' && this.textInput != null && this.textInput != undefined){
             result = result.filter(option => option.label.toLowerCase().includes(this.textInput.toLowerCase()));
         }
@@ -40,9 +50,15 @@ export default class SearchableMultiSelectCombobox extends LightningElement {
 
     handleOptionClick(event){
         const value = event.currentTarget.dataset.value;
-        const selectedOption = this.options.find(option => option.value === value);
-        if(selectedOption){
-            this.selectedValues = [...this.selectedValues, selectedOption.value];
+        if(this.showSelectedItems && this.selectedValues.includes(value)){
+            this.selectedValues = this.selectedValues.filter(item => item !== value);
+            this.selectedValues = [...this.selectedValues];
+            return;
+        }else{
+            const selectedOption = this.options.find(option => option.value === value);
+            if(selectedOption){
+                this.selectedValues = [...this.selectedValues, selectedOption.value];
+            }
         }
     }
 

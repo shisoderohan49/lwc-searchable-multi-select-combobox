@@ -22,6 +22,13 @@
                                          onclick={handleOptionClick} 
                                          data-value={option.value}
                                         >
+                                            <template if:true={option.selected}>
+                                                <span class="slds-media__figure slds-listbox__option-icon">
+                                                  <span class="slds-icon_container slds-icon-utility-anchor slds-current-color">
+                                                    <lightning-icon icon-name="utility:check" alternative-text="Selected" size="x-small"></lightning-icon>
+                                                  </span>
+                                                </span>
+                                            </template>
                                             <span class="slds-media__body">
                                                 <span class="slds-listbox__option-text slds-listbox__option-text_entity"><strong>{option.label}</strong></span>
                                                 <template if:true={option.meta}>
